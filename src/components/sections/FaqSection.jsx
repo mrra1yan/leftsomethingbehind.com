@@ -51,7 +51,8 @@ export default function FaqSection() {
                   id={`faq-answer-${i}`}
                   role="region"
                   aria-labelledby={`faq-btn-${i}`}
-                  className={`${styles.answer} ${isOpen ? styles.answerOpen : ''}`}
+                  hidden={!isOpen}
+                  className={styles.answer}
                 >
                   <p className={styles.answerText}>{item.answer}</p>
                 </dd>

@@ -11,31 +11,81 @@ const STEPS = [
 
 const ITEM_TYPES = ['Electronics', 'Accessories', 'Documents', 'Bags', 'Clothing', 'Other'];
 
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+const EMPTY_FORM = { type: 'lost', category: '', name: '', location: '', date: '', description: '' };
+
 export default function ReportModal({ isOpen, onClose }) {
   const [step, setStep] = useState(0);
   const [done, setDone] = useState(false);
-  const [form, setForm] = useState({ type: 'lost', category: '', name: '', location: '', date: '', description: '' });
+  const [form, setForm] = useState(EMPTY_FORM);
   const dialogRef = useRef(null);
-  const firstFocusRef = useRef(null);
+  const titleRef = useRef(null);
+  const openerRef = useRef(null);
 
-  // Lock body scroll + trap focus
+  const handleClose = () => {
+    setStep(0);
+    setDone(false);
+    setForm(EMPTY_FORM);
+    onClose();
+  };
+
+  // Keep the latest close handler in a ref so the window listeners below
+  // don't go stale between renders.
+  const closeRef = useRef(handleClose);
   useEffect(() => {
-    if (!isOpen) return;
+    closeRef.current = handleClose;
+  });
+
+  // While open: lock body scroll, remember what had focus, and restore it on close.
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    openerRef.current = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    firstFocusRef.current?.focus();
-    return () => { document.body.style.overflow = ''; };
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      openerRef.current?.focus?.();
+    };
   }, [isOpen]);
 
-  // Close on Escape
+  // Move focus to the title when the dialog opens or the step changes, so
+  // screen readers announce the new content.
   useEffect(() => {
-    const onKey = (e) => { if (e.key === 'Escape') handleClose(); };
-    if (isOpen) window.addEventListener('keydown', onKey);
+    if (isOpen) titleRef.current?.focus();
+  }, [isOpen, step, done]);
+
+  // Escape closes; Tab and Shift+Tab cycle within the dialog (focus trap).
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        closeRef.current();
+        return;
+      }
+      if (e.key !== 'Tab' || !dialogRef.current) return;
+
+      const focusable = Array.from(dialogRef.current.querySelectorAll(FOCUSABLE));
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+
+      if (e.shiftKey && (active === first || !dialogRef.current.contains(active))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (active === last || !dialogRef.current.contains(active))) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [isOpen]);
 
-  const handleClose = () => { setStep(0); setDone(false); setForm({ type: 'lost', category: '', name: '', location: '', date: '', description: '' }); onClose(); };
   const update = (field, val) => setForm((f) => ({ ...f, [field]: val }));
-  const next = () => step < STEPS.length - 1 ? setStep((s) => s + 1) : setDone(true);
+  const next = () => (step < STEPS.length - 1 ? setStep((s) => s + 1) : setDone(true));
   const back = () => setStep((s) => s - 1);
 
   if (!isOpen) return null;
@@ -43,16 +93,21 @@ export default function ReportModal({ isOpen, onClose }) {
   return (
     <div
       className={styles.overlay}
-      role="dialog"
-      aria-modal="true"
-      aria-label="Report an item"
       onClick={(e) => { if (e.target === e.currentTarget) handleClose(); }}
     >
-      <div className={styles.dialog} ref={dialogRef}>
+      <div
+        className={styles.dialog}
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="report-modal-title"
+      >
         {/* Header */}
         <div className={styles.header}>
-          <h2 className={styles.title}>Report an item</h2>
-          <button type="button" className={styles.closeBtn} onClick={handleClose} aria-label="Close modal" ref={firstFocusRef}>
+          <h2 className={styles.title} id="report-modal-title" tabIndex={-1} ref={titleRef}>
+            Report an item
+          </h2>
+          <button type="button" className={styles.closeBtn} onClick={handleClose} aria-label="Close modal">
             <X size={18} aria-hidden="true" />
           </button>
         </div>
@@ -60,27 +115,34 @@ export default function ReportModal({ isOpen, onClose }) {
         {!done ? (
           <>
             {/* Step progress */}
-            <div className={styles.stepper} aria-label="Steps">
+            <ol className={styles.stepper} aria-label="Progress">
               {STEPS.map((s, i) => {
                 const Icon = s.icon;
                 return (
-                  <div key={i} className={`${styles.stepItem} ${i === step ? styles.stepActive : ''} ${i < step ? styles.stepDone : ''}`}>
+                  <li
+                    key={s.label}
+                    className={`${styles.stepItem} ${i === step ? styles.stepActive : ''} ${i < step ? styles.stepDone : ''}`}
+                    aria-current={i === step ? 'step' : undefined}
+                  >
                     <span className={styles.stepDot}>
                       {i < step ? <CheckCircle2 size={14} aria-hidden="true" /> : <Icon size={14} aria-hidden="true" />}
                     </span>
-                    <span className={styles.stepLabel}>{s.label}</span>
+                    <span className={styles.stepLabel}>
+                      {s.label}
+                      {i < step && <span className="visually-hidden"> (completed)</span>}
+                    </span>
                     {i < STEPS.length - 1 && <span className={styles.stepLine} aria-hidden="true" />}
-                  </div>
+                  </li>
                 );
               })}
-            </div>
+            </ol>
 
             {/* Step content */}
             <div className={styles.body}>
               {step === 0 && (
                 <div className={styles.fieldGroup}>
-                  <p className={styles.fieldLabel}>I am reporting a…</p>
-                  <div className={styles.toggleRow}>
+                  <p className={styles.fieldLabel} id="report-type-label">I am reporting a…</p>
+                  <div className={styles.toggleRow} role="group" aria-labelledby="report-type-label">
                     {['lost', 'found'].map((t) => (
                       <button key={t} type="button"
                         className={`${styles.typeBtn} ${form.type === t ? styles.typeBtnActive : ''}`}

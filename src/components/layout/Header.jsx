@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import Button from '../ui/Button.jsx';
 import Logo from '../ui/Logo.jsx';
@@ -16,7 +16,22 @@ export default function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  const menuToggleRef = useRef(null);
+
   const closeMenu = () => setIsOpen(false);
+
+  // Escape closes the mobile menu and returns focus to its toggle button.
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        setIsOpen(false);
+        menuToggleRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isOpen]);
 
   return (
     <header className={`${styles.header} ${isScrolled ? styles.scrolled : ''}`}>
@@ -45,6 +60,7 @@ export default function Header() {
         <button
           type="button"
           className={styles.menuToggle}
+          ref={menuToggleRef}
           aria-expanded={isOpen}
           aria-controls="mobile-nav"
           aria-label={isOpen ? 'Close menu' : 'Open menu'}
@@ -57,6 +73,7 @@ export default function Header() {
       <div
         id="mobile-nav"
         className={`${styles.mobilePanel} ${isOpen ? styles.mobilePanelOpen : ''}`}
+        inert={!isOpen}
       >
         <nav className={styles.mobileNav} aria-label="Mobile">
           {navLinks.map((link) => (

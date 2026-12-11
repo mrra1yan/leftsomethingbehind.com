@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
 import SectionHeading from '../ui/SectionHeading.jsx';
 import { testimonials } from '../../data/content.js';
@@ -10,29 +10,29 @@ const AUTO_INTERVAL = 5000;
 export default function Testimonials() {
   const { ref, isVisible } = useReveal();
   const [index, setIndex] = useState(0);
-  const timerRef = useRef(null);
+  const [isPaused, setIsPaused] = useState(false);
 
   const total = testimonials.length;
   const prev = () => setIndex((i) => (i - 1 + total) % total);
   const next = () => setIndex((i) => (i + 1) % total);
 
-  // Auto-advance
-  const resetTimer = () => {
-    clearInterval(timerRef.current);
-    timerRef.current = setInterval(next, AUTO_INTERVAL);
-  };
-
+  // Auto-advance. The interval restarts on every change, so manual navigation
+  // also resets the timer. It pauses while hovered or focused (WCAG 2.2.2) and
+  // never runs when the user prefers reduced motion.
   useEffect(() => {
     const prefersReduced =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
-    resetTimer();
-    return () => clearInterval(timerRef.current);
-  }, []);
+    if (prefersReduced || isPaused) return undefined;
 
-  const handlePrev = () => { prev(); resetTimer(); };
-  const handleNext = () => { next(); resetTimer(); };
+    const id = setInterval(() => setIndex((i) => (i + 1) % total), AUTO_INTERVAL);
+    return () => clearInterval(id);
+  }, [index, isPaused, total]);
+
+  // Pause while focus is inside the carousel, and resume only when focus leaves it.
+  const handleBlur = (e) => {
+    if (!e.currentTarget.contains(e.relatedTarget)) setIsPaused(false);
+  };
 
   const t = testimonials[index];
 
@@ -49,10 +49,18 @@ export default function Testimonials() {
           align="center"
         />
 
-        <div className={styles.carousel} aria-live="polite" aria-atomic="true">
+        <div
+          className={styles.carousel}
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Testimonials"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          onFocus={() => setIsPaused(true)}
+          onBlur={handleBlur}
+        >
           <div className={styles.card} key={index}>
-            {/* Stars */}
-            <div className={styles.stars} aria-label="5 stars">
+            <div className={styles.stars} role="img" aria-label="Rated 5 out of 5 stars">
               {Array.from({ length: 5 }).map((_, i) => (
                 <Star key={i} className={styles.star} size={16} aria-hidden="true" />
               ))}
@@ -79,25 +87,34 @@ export default function Testimonials() {
 
           {/* Prev / Next controls */}
           <div className={styles.controls}>
-            <button type="button" className={styles.ctrlBtn} onClick={handlePrev} aria-label="Previous testimonial">
+            <button
+              type="button"
+              className={styles.ctrlBtn}
+              onClick={prev}
+              aria-label="Previous testimonial"
+            >
               <ChevronLeft size={18} aria-hidden="true" />
             </button>
 
-            <div className={styles.dots} role="tablist" aria-label="Testimonial slides">
-              {testimonials.map((_, i) => (
+            <div className={styles.dots} role="group" aria-label="Choose a testimonial">
+              {testimonials.map((person, i) => (
                 <button
-                  key={i}
+                  key={person.name}
                   type="button"
-                  role="tab"
-                  aria-selected={i === index}
-                  aria-label={`Testimonial ${i + 1}`}
+                  aria-label={`Show testimonial ${i + 1} of ${total}, ${person.name}`}
+                  aria-current={i === index ? 'true' : undefined}
                   className={`${styles.dot} ${i === index ? styles.dotActive : ''}`}
-                  onClick={() => { setIndex(i); resetTimer(); }}
+                  onClick={() => setIndex(i)}
                 />
               ))}
             </div>
 
-            <button type="button" className={styles.ctrlBtn} onClick={handleNext} aria-label="Next testimonial">
+            <button
+              type="button"
+              className={styles.ctrlBtn}
+              onClick={next}
+              aria-label="Next testimonial"
+            >
               <ChevronRight size={18} aria-hidden="true" />
             </button>
           </div>

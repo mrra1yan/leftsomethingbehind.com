@@ -34,8 +34,10 @@ function StatItem({ stat, isVisible }) {
   }
 
   return (
-    <p className={styles.value} aria-label={`${stat.value} ${stat.label}`}>
-      {display}
+    <p className={styles.value}>
+      {/* The animating number is hidden from assistive tech, which gets the final value instead. */}
+      <span aria-hidden="true">{display}</span>
+      <span className="visually-hidden">{stat.value}</span>
     </p>
   );
 }

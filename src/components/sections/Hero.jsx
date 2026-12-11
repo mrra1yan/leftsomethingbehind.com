@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import Button from '../ui/Button.jsx';
-import ReportModal from '../ui/ReportModal.jsx';
+// Loaded only when the modal is first opened, so it stays out of the initial bundle.
+const ReportModal = lazy(() => import('../ui/ReportModal.jsx'));
 import HeroIllustration from '../illustrations/HeroIllustration.jsx';
 import styles from './Hero.module.css';
 
@@ -56,7 +57,11 @@ export default function Hero() {
         </div>
       </section>
 
-      <ReportModal isOpen={modalOpen} onClose={() => setModalOpen(false)} />
+      {modalOpen && (
+        <Suspense fallback={null}>
+          <ReportModal isOpen={modalOpen} onClose={() => setModalOpen(false)} />
+        </Suspense>
+      )}
     </>
   );
 }
