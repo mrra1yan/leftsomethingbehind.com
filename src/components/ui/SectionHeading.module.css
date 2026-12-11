@@ -1,8 +1,8 @@
 .wrap {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-  max-width: 640px;
+  gap: var(--space-5);
+  max-width: 880px;
 }
 
 .center {
@@ -17,15 +17,43 @@
 }
 
 .eyebrow {
-  font-size: var(--fs-small);
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+  font-size: var(--fs-kicker);
+  font-weight: 800;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--color-primary);
 }
 
+.eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 2px;
+  background: var(--color-success);
+}
+
+.center .eyebrow::after {
+  content: '';
+  width: 28px;
+  height: 2px;
+  background: var(--color-success);
+}
+
+.center .eyebrow::before {
+  display: none;
+}
+
 .title {
   margin: 0;
+  font-size: var(--fs-section);
+  font-weight: 800;
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-display);
+  color: var(--color-text-primary);
+  text-wrap: balance;
 }
 
 .description {
@@ -33,11 +61,11 @@
   color: var(--color-text-secondary);
   line-height: 1.6;
   margin: 0;
+  max-width: 40rem;
 }
 
 .onDark .eyebrow {
-  color: var(--color-on-dark);
-  opacity: 0.8;
+  color: var(--color-success);
 }
 
 .onDark .title {

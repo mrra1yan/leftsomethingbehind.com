@@ -2,63 +2,59 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  padding: var(--space-2) var(--space-4);
+  padding: 8px 14px;
   border-radius: var(--radius-pill);
   font-size: var(--fs-small);
-  font-weight: 600;
-  border: 1px solid transparent;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  border: 1.5px solid currentColor;
 }
 
 .success {
-  background: var(--color-success-light);
   color: var(--color-success-hover);
-  border-color: var(--color-badge-success-border);
+  background: var(--color-success-light);
+  border-color: transparent;
 }
 
 .primary {
-  background: var(--color-primary-light);
   color: var(--color-primary);
-  border-color: var(--color-badge-primary-border);
+  background: var(--color-primary-light);
+  border-color: transparent;
 }
 
 .dotWrap {
   position: relative;
+  width: 10px;
+  height: 10px;
   display: inline-flex;
-  width: 8px;
-  height: 8px;
 }
 
 .dot {
-  width: 8px;
-  height: 8px;
+  position: relative;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  background: currentColor;
+  background: var(--color-success);
 }
 
 .dotPing {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: currentColor;
-  opacity: 0.6;
+  background: var(--color-success);
   animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes ping {
+  75%,
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .dotPing {
     animation: none;
-    display: none;
-  }
-}
-
-@keyframes ping {
-  0% {
-    transform: scale(1);
-    opacity: 0.6;
-  }
-  75%,
-  100% {
-    transform: scale(2.4);
-    opacity: 0;
   }
 }

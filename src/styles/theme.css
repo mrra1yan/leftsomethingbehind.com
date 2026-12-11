@@ -81,6 +81,16 @@
   --shadow-md: 0 4px 16px rgba(23, 33, 43, 0.08);
   --shadow-lg: 0 12px 32px rgba(23, 33, 43, 0.1);
 
+  /* Editorial display scale (bold redesign) */
+  --fs-hero: clamp(3.25rem, 7.2vw, 7rem);
+  --fs-section: clamp(2.5rem, 5.8vw, 5.5rem);
+  --fs-kicker: 13px;
+  --lh-tight: 0.92;
+  --tracking-display: -0.035em;
+  --section-y: clamp(96px, 12vw, 170px);
+  --rule: 1px solid var(--color-text-primary);
+  --rule-soft: 1px solid var(--color-border);
+
   /* Layout */
   --container-max: 1280px;
   --header-height: 72px;

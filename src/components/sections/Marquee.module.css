@@ -1,0 +1,28 @@
+.marquee {
+  overflow: hidden;
+  background: var(--color-primary);
+  color: var(--color-on-dark);
+  border-block: 1px solid var(--color-primary);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  padding: var(--space-5) 0;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding-right: var(--space-8);
+  font-size: clamp(1.25rem, 2.6vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.dot {
+  color: var(--color-success);
+  font-size: 0.7em;
+}

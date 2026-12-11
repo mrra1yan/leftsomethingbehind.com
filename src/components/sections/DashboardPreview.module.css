@@ -1,77 +1,71 @@
 .card {
+  width: 100%;
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-feature);
-  box-shadow: var(--shadow-lg);
+  color: var(--color-text-primary);
+  border-radius: var(--radius-card);
   overflow: hidden;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--color-hover-shadow);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
 }
 
 .chrome {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: 6px;
   padding: var(--space-4) var(--space-5);
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: var(--rule-soft);
   background: var(--color-background);
 }
 
 .dot {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   background: var(--color-border-strong);
 }
 
 .chromeLabel {
-  margin-left: var(--space-2);
+  margin-left: var(--space-3);
   font-size: var(--fs-small);
-  color: var(--color-text-muted);
-  font-weight: 600;
+  font-weight: 700;
+  color: var(--color-text-secondary);
 }
 
 .grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1px;
-  background: var(--color-border);
 }
 
 .tile {
-  background: var(--color-surface);
-  padding: var(--space-6);
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  transition: background-color 0.2s ease;
+  padding: var(--space-8) var(--space-6);
+  border-bottom: var(--rule-soft);
 }
 
-.tile:hover {
-  background: var(--color-background);
+.tile:nth-child(odd) {
+  border-right: var(--rule-soft);
+}
+
+.tile:nth-last-child(-n + 2) {
+  border-bottom: none;
 }
 
 .tileIcon {
-  width: 22px;
-  height: 22px;
   color: var(--color-primary);
 }
 
 .tileLabel {
   margin: 0;
   font-size: var(--fs-small);
-  font-weight: 600;
+  font-weight: 700;
   color: var(--color-text-secondary);
 }
 
 .tileSkeleton {
   display: block;
+  height: 28px;
   width: 60%;
-  height: 10px;
-  border-radius: 5px;
-  background: var(--color-border);
+  background: linear-gradient(90deg, var(--color-primary-light), var(--color-success-light));
+  border-radius: 4px;
 }

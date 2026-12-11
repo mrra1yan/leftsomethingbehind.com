@@ -2,6 +2,7 @@ import Header from './components/layout/Header.jsx';
 import Footer from './components/layout/Footer.jsx';
 import SmoothScroll from './components/layout/SmoothScroll.jsx';
 import Hero from './components/sections/Hero.jsx';
+import Marquee from './components/sections/Marquee.jsx';
 import StatsBar from './components/sections/StatsBar.jsx';
 import ComingSoon from './components/sections/ComingSoon.jsx';
 import NotifyForm from './components/sections/NotifyForm.jsx';
@@ -27,6 +28,7 @@ function App() {
       <SmoothScroll>
         <main id="main">
           <Hero />
+          <Marquee />
           <StatsBar />
           <ComingSoon />
           <NotifyForm />

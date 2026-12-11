@@ -165,3 +165,8 @@ export const testimonials = [
     avatarColor: 'var(--color-warning)',
   },
 ];
+
+/* ── Hero marquee ── */
+export const marqueeItems = [
+  'Wallets', 'Passports', 'Car keys', 'Laptops', 'Phones', 'Bags', 'Glasses', 'AirPods', 'Student IDs',
+];

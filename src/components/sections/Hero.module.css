@@ -1,37 +1,47 @@
 .hero {
   position: relative;
   overflow: hidden;
-  padding-top: var(--space-16);
-  padding-bottom: var(--space-16);
+  min-height: calc(100vh - var(--header-height));
+  display: flex;
+  align-items: center;
+  padding-top: clamp(56px, 8vw, 110px);
+  padding-bottom: clamp(56px, 8vw, 110px);
+  background: var(--color-background);
 }
 
-/* Decorative gradient blobs — use tokens so they adapt to dark mode */
-.blobTL {
+/* Decorative circles that drift on scroll (GSAP parallax). */
+.blobTL,
+.blobBR {
   position: absolute;
-  top: -160px;
-  left: -160px;
-  width: 520px;
-  height: 520px;
   border-radius: 50%;
-  background: radial-gradient(circle, var(--color-blob-blue) 0%, transparent 70%);
   pointer-events: none;
+  z-index: 0;
+}
+
+.blobTL {
+  width: 60vw;
+  height: 60vw;
+  max-width: 820px;
+  max-height: 820px;
+  top: -22vw;
+  left: -18vw;
+  background: radial-gradient(circle, var(--color-accent-light) 0%, transparent 70%);
 }
 
 .blobBR {
-  position: absolute;
-  bottom: -120px;
-  right: -120px;
-  width: 440px;
-  height: 440px;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--color-blob-green) 0%, transparent 70%);
-  pointer-events: none;
+  width: 46vw;
+  height: 46vw;
+  max-width: 640px;
+  max-height: 640px;
+  bottom: -18vw;
+  right: -14vw;
+  background: radial-gradient(circle, rgba(24, 166, 115, 0.16) 0%, transparent 70%);
 }
 
 .inner {
   position: relative;
-  display: flex;
-  flex-direction: column;
+  z-index: 1;
+  display: grid;
   gap: var(--space-12);
   align-items: center;
 }
@@ -39,36 +49,43 @@
 .copy {
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
-  max-width: 580px;
-  text-align: center;
-  align-items: center;
+  gap: var(--space-8);
 }
 
 .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
   margin: 0;
-  font-size: var(--fs-small);
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-size: var(--fs-kicker);
+  font-weight: 800;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-accent-blue);
+  color: var(--color-primary);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 36px;
+  height: 2px;
+  background: var(--color-success);
 }
 
 .headline {
   margin: 0;
-  font-size: var(--fs-display);
+  font-size: var(--fs-hero);
   font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-display);
+  color: var(--color-text-primary);
 }
 
 .line {
   display: block;
-  color: var(--color-text-primary);
 }
 
 .lineAccent {
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent-blue) 100%);
+  background: linear-gradient(100deg, var(--color-primary) 10%, var(--color-accent-blue) 60%, var(--color-success) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -76,93 +93,54 @@
 
 .subhead {
   margin: 0;
+  max-width: 34rem;
   font-size: var(--fs-body-lg);
+  line-height: 1.6;
   color: var(--color-text-secondary);
-  line-height: 1.65;
-  max-width: 480px;
 }
 
 .ctaRow {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   gap: var(--space-3);
-  width: 100%;
-  max-width: 340px;
 }
 
-/* Social proof row */
 .social {
-  margin: 0;
   display: flex;
   align-items: center;
   gap: var(--space-3);
+  margin: 0;
   font-size: var(--fs-small);
   color: var(--color-text-secondary);
+  border-top: var(--rule-soft);
+  padding-top: var(--space-6);
 }
 
 .avatars {
-  display: flex;
+  display: inline-flex;
 }
 
 .avatar {
-  display: block;
-  width: 26px;
-  height: 26px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  border: 2px solid var(--color-surface);
+  border: 2px solid var(--color-background);
   margin-left: -8px;
-  flex-shrink: 0;
 }
 
-.avatars .avatar:first-child {
+.avatar:first-child {
   margin-left: 0;
 }
 
 .visual {
-  width: 100%;
+  position: relative;
   display: flex;
   justify-content: center;
 }
 
-/* ── Desktop layout ── */
 @media (min-width: 1024px) {
   .inner {
-    flex-direction: row;
-    align-items: center;
-    gap: var(--space-20);
-    text-align: left;
-  }
-
-  .copy {
-    text-align: left;
-    align-items: flex-start;
-    flex: 1;
-  }
-
-  .ctaRow {
-    flex-direction: row;
-    width: auto;
-    max-width: none;
-  }
-
-  .visual {
-    flex: 1;
-  }
-}
-
-/* ── Mobile ── */
-@media (max-width: 639px) {
-  .blobTL {
-    width: 300px;
-    height: 300px;
-    top: -80px;
-    left: -100px;
-  }
-
-  .blobBR {
-    width: 260px;
-    height: 260px;
-    bottom: -60px;
-    right: -80px;
+    grid-template-columns: 1.15fr 1fr;
+    gap: var(--space-16);
   }
 }

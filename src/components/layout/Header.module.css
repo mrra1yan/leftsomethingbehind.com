@@ -4,13 +4,12 @@
   left: 0;
   right: 0;
   z-index: 100;
-  background: var(--color-surface);
-  border-bottom: 1px solid transparent;
+  background: var(--color-background);
+  border-bottom: 2px solid transparent;
 }
 
 .scrolled {
-  border-bottom-color: var(--color-border);
-  box-shadow: var(--shadow-sm);
+  border-bottom-color: var(--color-text-primary);
 }
 
 .inner {
@@ -36,8 +35,8 @@
 .navLink {
   position: relative;
   font-size: var(--fs-body);
-  font-weight: 500;
-  color: var(--color-text-secondary);
+  font-weight: 700;
+  color: var(--color-text-primary);
   transition: color 0.15s ease;
 }
 
