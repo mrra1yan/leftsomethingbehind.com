@@ -1,78 +1,101 @@
 .howItWorks {
   position: relative;
-  background: var(--color-background);
-  border-bottom: var(--rule);
 }
 
 .grid {
-  margin-top: var(--space-16);
+  margin-top: var(--space-12);
   display: grid;
-  gap: var(--space-10);
+  gap: var(--space-4);
 }
 
 .cardWrap {
   position: relative;
 }
 
-/* Connector drawn between step cards on desktop (GSAP scaleX). */
 .connector {
   display: none;
 }
 
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-  padding: var(--space-8) 0 0;
-  border-top: 3px solid var(--color-text-primary);
+  gap: var(--space-3);
   height: 100%;
+  padding: var(--space-8);
+  border-radius: var(--radius-feature);
+  background: var(--glass-bg);
+  border: var(--glass-border);
+  overflow: hidden;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(93, 180, 236, 0.14), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(93, 180, 236, 0.4);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.card:hover::before {
+  opacity: 1;
 }
 
 .cardTop {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
+  margin-bottom: var(--space-4);
 }
 
 .number {
-  font-size: clamp(4rem, 9vw, 8rem);
-  font-weight: 800;
-  line-height: 0.85;
-  letter-spacing: var(--tracking-display);
-  color: var(--color-primary-light);
-  -webkit-text-stroke: 1px var(--color-primary);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border-strong);
 }
 
 .cardTitle {
-  margin: var(--space-4) 0 0;
-  font-size: var(--fs-h2);
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  margin: 0;
+  font-size: var(--fs-h3);
+  font-weight: 700;
   color: var(--color-text-primary);
 }
 
 .cardDescription {
   margin: 0;
-  font-size: var(--fs-body-lg);
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--color-text-secondary);
 }
 
 @media (min-width: 1024px) {
   .grid {
     grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-10);
+    gap: var(--space-6);
   }
 
   .connector {
     display: block;
     position: absolute;
-    top: 0;
-    right: calc(-1 * var(--space-5));
-    width: calc(var(--space-10));
-    height: 3px;
-    background: var(--color-success);
+    top: 50%;
+    right: calc(-1 * var(--space-6));
+    width: var(--space-6);
+    height: 2px;
+    background: var(--gradient-brand);
     transform-origin: left center;
-    z-index: 1;
+    z-index: 2;
+    box-shadow: 0 0 12px rgba(43, 212, 154, 0.6);
   }
 }

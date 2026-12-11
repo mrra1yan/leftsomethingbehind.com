@@ -1,10 +1,24 @@
 .forBusinesses {
-  background: var(--color-primary);
-  color: var(--color-on-dark);
-  border-bottom: var(--rule);
+  position: relative;
+  overflow: hidden;
+}
+
+.forBusinesses::before {
+  content: '';
+  position: absolute;
+  right: -4vw;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40vw;
+  height: 40vw;
+  max-width: 560px;
+  max-height: 560px;
+  background: radial-gradient(circle, rgba(93, 180, 236, 0.16), transparent 65%);
+  pointer-events: none;
 }
 
 .inner {
+  position: relative;
   display: grid;
   gap: var(--space-12);
 }
@@ -12,38 +26,32 @@
 .copy {
   display: flex;
   flex-direction: column;
-  gap: var(--space-8);
-}
-
-.copy :global(h2) {
-  color: var(--color-on-dark);
-}
-
-.copy :global(p) {
-  color: var(--color-on-dark-secondary);
-}
-
-.copy :global(p[class*='eyebrow']) {
-  color: var(--color-success);
+  gap: var(--space-6);
+  align-items: flex-start;
 }
 
 .typeList {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  border-top: 1px solid var(--color-on-dark-border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
 }
 
 .typeItem {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-4) 0;
-  border-bottom: 1px solid var(--color-on-dark-border);
-  font-weight: 700;
-  color: var(--color-on-dark);
+  gap: var(--space-2);
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  background: var(--glass-bg);
+  border: var(--glass-border);
 }
 
 .typeIcon {
+  width: 16px;
+  height: 16px;
   color: var(--color-success);
   flex-shrink: 0;
 }

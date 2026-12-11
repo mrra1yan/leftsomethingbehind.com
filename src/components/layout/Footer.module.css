@@ -1,27 +1,26 @@
 .footer {
-  background: var(--color-text-primary);
-  color: var(--color-on-dark);
-  padding: clamp(72px, 9vw, 120px) 0 0;
+  border-top: 1px solid var(--color-border);
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.025));
+  padding: clamp(48px, 6vw, 80px) 0 0;
 }
 
 .inner {
   display: grid;
-  gap: var(--space-12);
-  padding-bottom: var(--space-16);
+  gap: var(--space-10);
+  padding-bottom: var(--space-12);
 }
 
 .brandCol {
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
+  gap: var(--space-4);
 }
 
 .tagline {
   margin: 0;
-  max-width: 24rem;
-  font-size: var(--fs-body-lg);
+  max-width: 22rem;
   line-height: 1.6;
-  color: var(--color-on-dark-secondary);
+  color: var(--color-text-secondary);
 }
 
 .linkCols {
@@ -38,16 +37,15 @@
 
 .colHeading {
   margin: 0 0 var(--space-4);
-  font-size: var(--fs-kicker);
-  font-weight: 800;
-  letter-spacing: 0.14em;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--color-success);
+  color: var(--color-text-muted);
 }
 
 .link {
-  font-weight: 600;
-  color: var(--color-on-dark);
+  color: var(--color-text-secondary);
   transition: color 0.15s ease;
 }
 
@@ -56,8 +54,8 @@
 }
 
 .bottomBar {
-  border-top: 1px solid var(--color-on-dark-border);
-  padding: var(--space-6) 0;
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-5) 0;
 }
 
 .bottomInner {
@@ -66,12 +64,12 @@
   justify-content: space-between;
   gap: var(--space-4);
   font-size: var(--fs-small);
-  color: var(--color-on-dark-secondary);
+  color: var(--color-text-muted);
 }
 
 .poweredBy {
-  color: var(--color-on-dark);
-  font-weight: 700;
+  color: var(--color-text-secondary);
+  font-weight: 600;
 }
 
 .poweredBy:hover {

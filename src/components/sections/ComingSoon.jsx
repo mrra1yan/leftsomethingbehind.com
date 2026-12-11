@@ -18,7 +18,7 @@ export default function ComingSoon() {
         <SectionHeading
           title="Something helpful is coming."
           description="Left Something Behind is building a simpler way to reconnect people with the things they've lost."
-          align="left"
+          align="center"
         />
       </div>
     </section>

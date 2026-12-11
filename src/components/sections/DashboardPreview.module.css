@@ -1,10 +1,12 @@
 .card {
   width: 100%;
-  background: var(--color-surface);
-  color: var(--color-text-primary);
-  border-radius: var(--radius-card);
+  max-width: 520px;
+  border-radius: var(--radius-feature);
   overflow: hidden;
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+  background: var(--glass-bg);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 60px rgba(93, 180, 236, 0.12);
+  backdrop-filter: var(--glass-blur);
 }
 
 .chrome {
@@ -12,43 +14,43 @@
   align-items: center;
   gap: 6px;
   padding: var(--space-4) var(--space-5);
-  border-bottom: var(--rule-soft);
-  background: var(--color-background);
+  border-bottom: 1px solid var(--color-border);
+  background: rgba(255, 255, 255, 0.03);
 }
 
 .dot {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--color-border-strong);
+  background: rgba(255, 255, 255, 0.18);
 }
+
+.dot:nth-child(1) { background: #ff6b6b; opacity: 0.8; }
+.dot:nth-child(2) { background: #f5b84b; opacity: 0.8; }
+.dot:nth-child(3) { background: #2bd49a; opacity: 0.8; }
 
 .chromeLabel {
   margin-left: var(--space-3);
-  font-size: var(--fs-small);
-  font-weight: 700;
-  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-muted);
 }
 
 .grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  padding: var(--space-4);
 }
 
 .tile {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  padding: var(--space-8) var(--space-6);
-  border-bottom: var(--rule-soft);
-}
-
-.tile:nth-child(odd) {
-  border-right: var(--rule-soft);
-}
-
-.tile:nth-last-child(-n + 2) {
-  border-bottom: none;
+  padding: var(--space-5);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--color-border);
 }
 
 .tileIcon {
@@ -57,15 +59,15 @@
 
 .tileLabel {
   margin: 0;
-  font-size: var(--fs-small);
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 600;
   color: var(--color-text-secondary);
 }
 
 .tileSkeleton {
   display: block;
-  height: 28px;
-  width: 60%;
-  background: linear-gradient(90deg, var(--color-primary-light), var(--color-success-light));
-  border-radius: 4px;
+  height: 24px;
+  width: 55%;
+  border-radius: 6px;
+  background: linear-gradient(90deg, rgba(93, 180, 236, 0.35), rgba(43, 212, 154, 0.2));
 }

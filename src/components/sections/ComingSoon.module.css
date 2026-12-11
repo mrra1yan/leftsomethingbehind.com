@@ -1,20 +1,25 @@
 .comingSoon {
-  background: var(--color-background);
-  border-bottom: var(--rule);
+  position: relative;
+  overflow: hidden;
+  padding-bottom: calc(var(--section-y) * 0.5);
+}
+
+.comingSoon::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  width: min(720px, 90vw);
+  height: 320px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse, rgba(43, 212, 154, 0.12), transparent 70%);
+  pointer-events: none;
 }
 
 .inner {
-  display: grid;
-  gap: var(--space-8);
-  align-items: end;
-}
-
-.inner > :first-child {
-  justify-self: start;
-}
-
-@media (min-width: 1024px) {
-  .inner {
-    grid-template-columns: 1fr 1fr;
-  }
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
 }

@@ -68,7 +68,7 @@ p {
 h1,
 h2,
 h3 {
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--color-text-primary);
   text-wrap: balance;
@@ -108,19 +108,7 @@ h3 {
 }
 
 .section {
-  padding: var(--space-20) 0;
-}
-
-@media (min-width: 1024px) {
-  .section {
-    padding: var(--space-24) 0;
-  }
-}
-
-@media (max-width: 639px) {
-  .section {
-    padding: var(--space-12) 0;
-  }
+  padding: var(--section-y) 0;
 }
 
 .visually-hidden {
