@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { MapPin, X } from 'lucide-react';
 import styles from './Toast.module.css';
+import { prefersReducedMotion } from '../../lib/gsap.js';
 
 const MESSAGES = [
   { item: 'a blue wallet', location: 'Dhaka Airport' },
@@ -22,10 +23,7 @@ export default function ToastContainer() {
   const idRef = useRef(0);
 
   useEffect(() => {
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
+    if (prefersReducedMotion()) return;
 
     const show = () => {
       const msg = MESSAGES[indexRef.current % MESSAGES.length];

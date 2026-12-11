@@ -4,12 +4,12 @@ import { useReveal } from '../../hooks/useReveal.js';
 import styles from './ComingSoon.module.css';
 
 export default function ComingSoon() {
-  const { ref, isVisible } = useReveal();
+  const { ref } = useReveal();
 
   return (
     <section
       ref={ref}
-      className={`section ${styles.comingSoon} reveal ${isVisible ? 'isVisible' : ''}`}
+      className={`section ${styles.comingSoon}`}
     >
       <div className={`container ${styles.inner}`}>
         <Badge pulse tone="success">

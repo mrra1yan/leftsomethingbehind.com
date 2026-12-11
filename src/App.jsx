@@ -1,5 +1,6 @@
 import Header from './components/layout/Header.jsx';
 import Footer from './components/layout/Footer.jsx';
+import SmoothScroll from './components/layout/SmoothScroll.jsx';
 import Hero from './components/sections/Hero.jsx';
 import StatsBar from './components/sections/StatsBar.jsx';
 import ComingSoon from './components/sections/ComingSoon.jsx';
@@ -19,22 +20,27 @@ function App() {
       <a href="#main" className="skip-link">
         Skip to content
       </a>
+      {/* Header stays outside the smooth-scroll wrapper so its sticky/fixed positioning is unaffected. */}
       <Header />
-      <main id="main">
-        <Hero />
-        <StatsBar />
-        <ComingSoon />
-        <NotifyForm />
-        <HowItWorks />
-        <SearchDemo />
-        <ForBusinesses />
-        <TrustSection />
-        <Testimonials />
-        <FaqSection />
-        <FinalCta />
-      </main>
-      <Footer />
-      {/* Global toast notifications — rendered outside main flow */}
+      {/* Reserves the fixed header's height so the hero starts below it. */}
+      <div aria-hidden="true" style={{ height: 'var(--header-height)' }} />
+      <SmoothScroll>
+        <main id="main">
+          <Hero />
+          <StatsBar />
+          <ComingSoon />
+          <NotifyForm />
+          <HowItWorks />
+          <SearchDemo />
+          <ForBusinesses />
+          <TrustSection />
+          <Testimonials />
+          <FaqSection />
+          <FinalCta />
+        </main>
+        <Footer />
+      </SmoothScroll>
+      {/* Global toast notifications, rendered outside the transformed content so position:fixed works. */}
       <ToastContainer />
     </>
   );

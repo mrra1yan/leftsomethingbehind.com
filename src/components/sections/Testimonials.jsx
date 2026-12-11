@@ -1,16 +1,28 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
 import SectionHeading from '../ui/SectionHeading.jsx';
 import { testimonials } from '../../data/content.js';
 import { useReveal } from '../../hooks/useReveal.js';
+import { gsap, prefersReducedMotion } from '../../lib/gsap.js';
 import styles from './Testimonials.module.css';
 
 const AUTO_INTERVAL = 5000;
 
 export default function Testimonials() {
-  const { ref, isVisible } = useReveal();
+  const { ref } = useReveal();
   const [index, setIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const cardRef = useRef(null);
+
+  // GSAP slide-in each time the active testimonial changes.
+  useLayoutEffect(() => {
+    if (!cardRef.current || prefersReducedMotion()) return;
+    gsap.fromTo(
+      cardRef.current,
+      { opacity: 0, x: 24 },
+      { opacity: 1, x: 0, duration: 0.5, ease: 'power3.out', clearProps: 'opacity,transform' },
+    );
+  }, [index]);
 
   const total = testimonials.length;
   const prev = () => setIndex((i) => (i - 1 + total) % total);
@@ -20,10 +32,7 @@ export default function Testimonials() {
   // also resets the timer. It pauses while hovered or focused (WCAG 2.2.2) and
   // never runs when the user prefers reduced motion.
   useEffect(() => {
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced || isPaused) return undefined;
+    if (prefersReducedMotion() || isPaused) return undefined;
 
     const id = setInterval(() => setIndex((i) => (i + 1) % total), AUTO_INTERVAL);
     return () => clearInterval(id);
@@ -40,7 +49,7 @@ export default function Testimonials() {
     <section
       id="testimonials"
       ref={ref}
-      className={`section ${styles.testimonials} reveal ${isVisible ? 'isVisible' : ''}`}
+      className={`section ${styles.testimonials}`}
     >
       <div className="container">
         <SectionHeading
@@ -59,7 +68,7 @@ export default function Testimonials() {
           onFocus={() => setIsPaused(true)}
           onBlur={handleBlur}
         >
-          <div className={styles.card} key={index}>
+          <div className={styles.card} key={index} ref={cardRef}>
             <div className={styles.stars} role="img" aria-label="Rated 5 out of 5 stars">
               {Array.from({ length: 5 }).map((_, i) => (
                 <Star key={i} className={styles.star} size={16} aria-hidden="true" />

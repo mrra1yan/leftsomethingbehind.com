@@ -8,13 +8,13 @@ import styles from './TrustSection.module.css';
 const ICONS = { Shield, CheckCircle2, MapPin, Users };
 
 export default function TrustSection() {
-  const { ref, isVisible } = useReveal();
+  const { ref } = useReveal();
 
   return (
     <section
       id="about"
       ref={ref}
-      className={`section ${styles.trust} reveal ${isVisible ? 'isVisible' : ''}`}
+      className={`section ${styles.trust}`}
     >
       <div className="container">
         <SectionHeading

@@ -104,6 +104,7 @@
     height: 0;
     border-top: 2px dashed var(--color-border-strong);
     z-index: 1;
+    transform-origin: left center;
   }
 
   .card {

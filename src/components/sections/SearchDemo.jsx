@@ -8,7 +8,7 @@ import styles from './SearchDemo.module.css';
 const CATEGORIES = ['All', 'Electronics', 'Accessories', 'Documents', 'Bags'];
 
 export default function SearchDemo() {
-  const { ref, isVisible } = useReveal();
+  const { ref } = useReveal();
   const [query, setQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState('All');
 
@@ -29,7 +29,7 @@ export default function SearchDemo() {
     <section
       id="search-demo"
       ref={ref}
-      className={`section ${styles.searchDemo} reveal ${isVisible ? 'isVisible' : ''}`}
+      className={`section ${styles.searchDemo}`}
     >
       <div className="container">
         <SectionHeading

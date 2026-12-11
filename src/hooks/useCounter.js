@@ -1,41 +1,29 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
+import { gsap, prefersReducedMotion } from '../lib/gsap.js';
 
 /**
- * Counts from 0 to `target` over `duration` ms once `isActive` becomes true.
- * Respects prefers-reduced-motion — jumps to target immediately when reduced motion is on.
+ * Tweens from 0 to `target` over `duration` ms once `isActive` becomes true.
+ * Jumps straight to the target when reduced motion is on.
  */
 export function useCounter(target, duration = 1400, isActive = false) {
   const [count, setCount] = useState(0);
-  const rafRef = useRef(null);
 
   useEffect(() => {
-    if (!isActive) return;
+    if (!isActive) return undefined;
 
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (prefersReduced) {
+    if (prefersReducedMotion()) {
       setCount(target);
-      return;
+      return undefined;
     }
 
-    const start = performance.now();
-
-    const tick = (now) => {
-      const elapsed = now - start;
-      const progress = Math.min(elapsed / duration, 1);
-      // ease-out cubic
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setCount(Math.round(eased * target));
-
-      if (progress < 1) {
-        rafRef.current = requestAnimationFrame(tick);
-      }
-    };
-
-    rafRef.current = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafRef.current);
+    const state = { value: 0 };
+    const tween = gsap.to(state, {
+      value: target,
+      duration: duration / 1000,
+      ease: 'power3.out',
+      onUpdate: () => setCount(Math.round(state.value)),
+    });
+    return () => tween.kill();
   }, [isActive, target, duration]);
 
   return count;

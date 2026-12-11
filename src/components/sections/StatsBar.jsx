@@ -49,7 +49,7 @@ export default function StatsBar() {
     <section
       ref={ref}
       aria-label="Platform statistics"
-      className={`${styles.statsBar} reveal ${isVisible ? 'isVisible' : ''}`}
+      className={`${styles.statsBar}`}
     >
       <div className={`container ${styles.inner}`}>
         {statsBar.map((stat, i) => (

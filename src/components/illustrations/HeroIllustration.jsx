@@ -1,15 +1,13 @@
 import { useRef, useEffect, useState } from 'react';
 import styles from './HeroIllustration.module.css';
+import { prefersReducedMotion } from '../../lib/gsap.js';
 
 export default function HeroIllustration() {
   const containerRef = useRef(null);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
+    if (prefersReducedMotion()) return;
 
     const handleMove = (e) => {
       const el = containerRef.current;

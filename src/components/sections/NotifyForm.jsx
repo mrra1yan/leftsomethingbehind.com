@@ -9,7 +9,7 @@ export default function NotifyForm() {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState('idle'); // idle | error | success
   const [message, setMessage] = useState('');
-  const { ref, isVisible } = useReveal();
+  const { ref } = useReveal();
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -35,7 +35,7 @@ export default function NotifyForm() {
     <section
       id="notify"
       ref={ref}
-      className={`section ${styles.notify} reveal ${isVisible ? 'isVisible' : ''}`}
+      className={`section ${styles.notify}`}
     >
       <div className={`container ${styles.inner}`}>
         <h2 className={styles.title}>Be the first to know.</h2>

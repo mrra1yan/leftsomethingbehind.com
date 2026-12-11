@@ -9,13 +9,13 @@ import styles from './ForBusinesses.module.css';
 const ICONS = { Hotel, Plane, GraduationCap, UtensilsCrossed, Building2, ShoppingBag };
 
 export default function ForBusinesses() {
-  const { ref, isVisible } = useReveal();
+  const { ref } = useReveal();
 
   return (
     <section
       id="for-businesses"
       ref={ref}
-      className={`section ${styles.forBusinesses} reveal ${isVisible ? 'isVisible' : ''}`}
+      className={`section ${styles.forBusinesses}`}
     >
       <div className={`container ${styles.inner}`}>
         <div className={styles.copy}>
